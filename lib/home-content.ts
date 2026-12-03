@@ -7,6 +7,11 @@ export const TOOLS = [
   "Bash",
   "SQL",
   "Node.js",
+  "TypeScript",
+  "React",
+  "PostgreSQL",
+  "Flask",
+  "Playwright",
   "Git",
   "Linux",
   "Docker",
@@ -32,15 +37,14 @@ export const TOOLS = [
  * jumps to it; the rest are plain labels.
  */
 export const ASK_ME_ABOUT: { label: string; href?: string }[] = [
+  { label: "Forward Deployed Engineering", href: "#builds" },
+  { label: "Full-Stack Development", href: "#build-cabinetos" },
+  { label: "Multi-tenant Security", href: "#build-cabinetos" },
+  { label: "Agentic Workflows", href: "#how" },
   { label: "API Testing", href: "#journey-jiostar" },
   { label: "Automation", href: "#case-regression" },
   { label: "Compliance", href: "#case-grc" },
-  { label: "Security Architecture" },
-  { label: "Full-Stack Development" },
-  { label: "Agentic Workflows", href: "#hobby-agentic" },
-  { label: "Detection Engineering", href: "#case-siem" },
   { label: "Cloud Security", href: "#case-iac" },
-  { label: "Scripting" },
 ];
 
 export type JourneyStop = {
@@ -60,16 +64,16 @@ export type JourneyStop = {
 export const JOURNEY: JourneyStop[] = [
   {
     slug: "now",
-    dates: "2026 – now",
-    place: "Building in the open",
-    role: "Independent security projects",
+    dates: "Aug 2026 – now",
+    place: "Client builds",
+    role: "Independent, working directly with each client",
     now: true,
     workedOn:
-      "The open-source tools under Work, the HTB CWES path, and lab writeups on the blog.",
+      "CabinetOS, OrderMe and AlgoLabs, each built for a client I worked with directly, plus a sales platform for a steel manufacturer, now in discovery. Alongside: open-source security tools, lab writeups, and the HTB CWES and CPTS paths (in progress, not yet certified).",
     learned:
-      "Writing up a lab is the second time I learn it, and usually the time it sticks.",
+      "Sitting in the customer’s workflow changes the design. Phones on bad signal and push instead of email came from watching how site teams work, not from a spec.",
     contributed:
-      "Every project ships with tests and a README that states its limits, so anyone can check the claims.",
+      "Three client systems under Builds, and open-source security tools whose READMEs state their limits so anyone can check the claims.",
   },
   {
     slug: "jiostar",
@@ -77,29 +81,29 @@ export const JOURNEY: JourneyStop[] = [
     place: "JioStar",
     role: "Cybersecurity Intern",
     workedOn:
-      "Access governance, security test automation, API security testing and VAPT on internal tools, SIEM alert triage, and piracy threat intelligence.",
+      "Security tooling built and deployed: SIEM alert triage, security test automation, an API inventory scanner, a piracy analytics dashboard and a Telegram crawler fleet. Also the quarterly access review workflow, API security testing and VAPT on internal tools.",
     learned:
       "The hard part of an access review is getting hundreds of owners to respond. The code is the easy bit.",
     contributed:
-      "Slackbots and Chrome extensions for recurring security chores, an API inventory scanner that maps exposed production endpoints, a multi-agent VAPT system I contributed to, and the four builds under Work.",
+      "Slackbots and Chrome extensions for recurring security chores, an API inventory scanner that maps exposed production endpoints, a Node.js piracy analytics dashboard used by senior stakeholders org-wide, and a multi-agent VAPT/SAST system I contributed to. The case studies under Security work cover the rest.",
   },
   {
     slug: "djsce",
     dates: "Nov 2022 – Jun 2026",
     place: "Dwarkadas J. Sanghvi College of Engineering",
-    role: "B.Tech CSE (IoT, Cybersecurity, Blockchain)",
+    role: "B.Tech CSE (IoT, Cybersecurity, Blockchain), CGPA 8.01",
     workedOn:
       "Core CS with a security specialization, plus DJS ISACA (Vice President) and DJS Trinity (Co-Chairperson).",
     learned:
       "Designing a CTF challenge teaches the bug better than solving one. You have to know every way it breaks.",
     contributed:
-      "Web exploitation and crypto challenges for Breachbytes 2.0 (80+ players), Burp and Wireshark sessions for 80+ students, and co-leading a 3-day fest with a 150+ person team.",
+      "Web exploitation and crypto challenges for Breachbytes 2.0 (80+ players), Burp and Wireshark sessions for 80+ students, and co-chairing DJS Trinity, a 3-day fest with 1,000+ attendees a night, a 150+ person team, sponsors, artists and police permissions.",
   },
   {
     slug: "optiverse",
     dates: "Since Mar 2021",
     place: "Optiverse",
-    role: "Co-founder, student non-profit",
+    role: "Co-founder, student-led organisation",
     status: "Relaunch in planning",
     workedOn:
       "A global, remote mentorship org for students aged 11 to 17: workshops, two internship programs and NGO partnerships.",
@@ -109,6 +113,186 @@ export const JOURNEY: JourneyStop[] = [
       "250+ members across 18+ countries, 90+ workshops, 150,000+ students reached, and recognition from the Born This Way Foundation.",
   },
 ];
+
+export type ClientBuild = {
+  slug: string;
+  client: string;
+  name: string;
+  summary: string;
+  status: string;
+  built: string;
+  secured: string;
+  decision: string;
+  standing: string;
+  stack: string[];
+};
+
+export const CLIENT_BUILDS: ClientBuild[] = [
+  {
+    slug: "cabinetos",
+    client: "For an interior design firm in Mumbai",
+    name: "CabinetOS",
+    summary:
+      "A modular operations platform for interior design firms, built for enterprise scale.",
+    status: "Pre-launch, private repo",
+    built:
+      "The core covers sign-in, roles and sessions, organisation data, events and a job queue. A dev console switches 52 planned modules on or off per customer, so the next firm needs configuration, not a code fork.",
+    secured:
+      "Tenant isolation uses PostgreSQL row-level security on every table, with a test per table. The app database role has no RLS bypass, and the tenant is set per transaction so pooled connections never leak it. Sign-in is phone plus a 6-digit MPIN on in-house session code, with HKDF per-purpose keys and presigned direct-to-storage uploads.",
+    decision:
+      "29 logged architecture decisions were shaped by how site teams work: phones on bad signal, in-app and web push instead of email, revocable private link pages for leads. Each customer gets one install with its own Postgres and bucket. Postgres also runs the queue, search and pub/sub.",
+    standing:
+      "418 commits in its first 11 days, built with the agent pipeline described under How I work.",
+    stack: ["TypeScript", "React PWA", "Fastify", "PostgreSQL 16", "Drizzle", "pg-boss", "Vitest", "Playwright"],
+  },
+  {
+    slug: "orderme",
+    client: "For a restaurant",
+    name: "OrderMe",
+    summary:
+      "A commission-free restaurant ordering platform.",
+    status: "Built, paying client",
+    built:
+      "Storefront, UPI and Razorpay checkout, kitchen board, rider screen with live tracking, owner admin and reports, WhatsApp alerts, GST invoices, and maps without a paid provider. 168 commits and about 21,000 lines of Python.",
+    secured:
+      "RBAC for customers, kitchen, riders and owners. Argon2 logins with lockout, a strict Content Security Policy and validated uploads. A route audit script flags any state-changing route that is missing a role check.",
+    decision:
+      "The restaurant is data: themes, copy and menus come from settings and CSV, so the platform is not hard-coded to one restaurant. Playwright browser tests caught three browser-only bugs, including a CSP violation that silently stopped customisable dishes from being ordered.",
+    standing:
+      "Deploys on Gunicorn, nginx and systemd, with Alembic migrations and encrypted off-site nightly backups.",
+    stack: ["Flask", "Python", "PostgreSQL", "Tailwind", "Alembic", "Playwright"],
+  },
+  {
+    slug: "algolabs",
+    client: "For a trading team",
+    name: "AlgoLabs",
+    summary: "A Python trading system on the Dhan broker API.",
+    status: "Built, client project",
+    built:
+      "Several strategies run through one gateway to the broker. Backtests match TradingView trade for trade.",
+    secured:
+      "No live order goes out without a human approving it on Telegram.",
+    decision:
+      "One gateway serves every strategy, so the human approval step is written once and sits in front of all of them.",
+    standing: "Built for the trading team.",
+    stack: ["Python", "Dhan API", "Telegram"],
+  },
+];
+
+export type WorkRule = { rule: string; line: string; body: string };
+
+export const HOW_I_WORK: WorkRule[] = [
+  {
+    rule: "Rule one",
+    line: "Learn the business first. The code can wait a week.",
+    body: "Who does the work, what slows them down, what they would never give up. Get those right and the design mostly writes itself. A steel firm whose divisions sell alone but share customers got divisions, not tenants, at the centre of its data model, and that call came from listening, not from a framework.",
+  },
+  {
+    rule: "Rule two",
+    line: "Security ships in the first commit, not the post-mortem.",
+    body: "Every CabinetOS table has row-level security and a test that fails the day someone forgets one. OrderMe runs a script that complains about any route that changes data without asking who you are first.",
+  },
+  {
+    rule: "Rule three",
+    line: "My agents write the code. My scripts don’t believe them.",
+    body: "Agents drift on long context, claim tests they never ran and will quietly loosen a check to get green. So each one gets a brief listing the only files it may touch, a reviewer that has never seen its work, and a gate that rejects any requirement without a named test. One reviewer caught a zip bomb in an agent-written import, then caught the first fix letting it through anyway.",
+  },
+];
+
+// The customer-side playbook. Same shape as METHOD_STEPS and CONCEPTS so both
+// sides render with MethodFlow. A concept may list no usedIn links.
+export const FDE_STEPS: MethodStep[] = [
+  {
+    title: "Sit with the people doing it",
+    body: "Before any spec, I learn the job from the people who do it every day: what they do first, where they wait, what they quietly work around. The workaround is usually the real requirement.",
+    concepts: ["Discovery", "Workflow mapping"],
+  },
+  {
+    title: "Name the one constraint",
+    body: "Most businesses have one limit that shapes everything else: weak signal on site, a margin eaten by commission, divisions that share customers. The design starts from that limit, not from the feature list.",
+    concepts: ["Constraints first", "Discovery"],
+  },
+  {
+    title: "Write the agreement down",
+    body: "Specs with numbered acceptance criteria, and a decision log that records why as well as what. Nobody should have to guess why the system works the way it does, including me in six months.",
+    concepts: ["Specs & decisions", "Workflow mapping"],
+  },
+  {
+    title: "Build all of it, secured",
+    body: "Frontend, backend, data, deploys and backups, built by someone who knows how they fit together. Access control and isolation go in with the first table, not after the first incident.",
+    concepts: ["Secure by default", "AI with guardrails"],
+  },
+  {
+    title: "Make customer two a setting",
+    body: "If the next customer needs a code fork, the design is wrong. What differs between customers lives in settings, modules and data, so one codebase serves all of them.",
+    concepts: ["Config over code", "Constraints first"],
+  },
+  {
+    title: "Hand it over running",
+    body: "Runbooks, backups, a note that says where things stand, and people who know how to use it. The goal is a system that gets used every day without me in the room.",
+    concepts: ["Adoption", "Config over code"],
+  },
+];
+
+export const FDE_CONCEPTS: Concept[] = [
+  {
+    name: "Discovery",
+    group: "Understand",
+    take: "The workaround is the requirement nobody wrote down.",
+    usedIn: [],
+    connects: ["Workflow mapping", "Constraints first", "Adoption"],
+  },
+  {
+    name: "Workflow mapping",
+    group: "Understand",
+    take: "Draw how the work moves today before drawing how it should.",
+    usedIn: [{ label: "Quarterly access reviews", href: "#case-uar" }],
+    connects: ["Discovery", "Specs & decisions"],
+  },
+  {
+    name: "Constraints first",
+    group: "Design",
+    take: "One hard limit beats ten nice-to-haves as a design input.",
+    usedIn: [{ label: "CabinetOS", href: "#build-cabinetos" }],
+    connects: ["Discovery", "Config over code"],
+  },
+  {
+    name: "Specs & decisions",
+    group: "Design",
+    take: "If the reason is not written down, the next change will undo it.",
+    usedIn: [],
+    connects: ["Workflow mapping", "AI with guardrails"],
+  },
+  {
+    name: "Config over code",
+    group: "Design",
+    take: "The second customer is the real test of the first design.",
+    usedIn: [{ label: "OrderMe", href: "#build-orderme" }],
+    connects: ["Constraints first", "Adoption"],
+  },
+  {
+    name: "Secure by default",
+    group: "Build",
+    take: "Security added later is a rewrite with a deadline.",
+    usedIn: [],
+    connects: ["AI with guardrails"],
+  },
+  {
+    name: "AI with guardrails",
+    group: "Build",
+    take: "Let agents write. Never let them mark their own homework.",
+    usedIn: [{ label: "House rule three", href: "#how" }],
+    connects: ["Specs & decisions", "Secure by default"],
+  },
+  {
+    name: "Adoption",
+    group: "Hand over",
+    take: "Shipped is not done. Used every day is done.",
+    usedIn: [],
+    connects: ["Discovery", "Config over code"],
+  },
+];
+
 
 export type CaseStudy = {
   slug: string;

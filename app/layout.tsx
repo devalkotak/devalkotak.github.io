@@ -22,7 +22,7 @@ const jetBrainsMono = JetBrains_Mono({
 const SITE_URL = "https://devalkotak.github.io";
 const SITE_TITLE = "Deval Kotak";
 const SITE_DESCRIPTION =
-  "Security engineer in Mumbai. Breaking systems to understand them, then building stronger ones. Writeups, tooling and the work behind both.";
+  "Security-oriented forward deployed engineer in Mumbai. I go inside a business, learn how the work happens, build the whole system and secure it as I build. Client builds, security tooling and writeups.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,7 +35,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Deval Kotak", url: SITE_URL }],
   creator: "Deval Kotak",
   keywords: [
+    "forward deployed engineer",
     "security engineering",
+    "full-stack engineer",
     "security engineer",
     "penetration testing",
     "security tooling",

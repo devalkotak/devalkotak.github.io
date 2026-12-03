@@ -3,11 +3,13 @@ import { ArrowUpRight, BriefcaseBusiness, Download, GitBranch, Mail } from "luci
 import AnimatedPage from "@/components/AnimatedPage";
 import BreakMeBox from "@/components/BreakMeBox";
 import CaseStudies from "@/components/CaseStudies";
+import ClientBuilds from "@/components/ClientBuilds";
 import CopyEmail from "@/components/CopyEmail";
+import HowIWork from "@/components/HowIWork";
 import Hobbies from "@/components/Hobbies";
 import JourneyToggles from "@/components/JourneyToggles";
-import MethodFlow from "@/components/MethodFlow";
 import NoCookieBanner from "@/components/NoCookieBanner";
+import PlaybookSwitch from "@/components/PlaybookSwitch";
 import SessionBlock from "@/components/SessionBlock";
 import ToolMarquee from "@/components/ToolMarquee";
 import VisitorAudit from "@/components/VisitorAudit";
@@ -15,8 +17,12 @@ import { getPortfolioProjectState } from "@/lib/github";
 import {
   ASK_ME_ABOUT,
   CASE_STUDIES,
+  CLIENT_BUILDS,
   CONCEPTS,
+  FDE_CONCEPTS,
+  FDE_STEPS,
   HOBBIES,
+  HOW_I_WORK,
   JOURNEY,
   METHOD_STEPS,
   TOOLS,
@@ -44,21 +50,21 @@ export default async function Home() {
                 <span className="absolute inset-0 animate-ping rounded-full bg-signal opacity-60" />
                 <span className="relative size-2 rounded-full bg-signal" />
               </span>
-              Open to security engineering roles
+              Open to forward deployed and security engineering roles
             </p>
 
             <h1
               className="display-heading mt-8 text-balance text-foreground"
               style={{ fontSize: "clamp(2.7rem, 6.6vw, 5.4rem)", lineHeight: 1, letterSpacing: "-0.03em", wordSpacing: "0.06em" }}
             >
-              I break systems to understand them.
-              <span className="block text-muted">And build stronger ones.</span>
+              I go inside a business and learn how the work happens.
+              <span className="block text-muted">Then I build it and secure it.</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-lg leading-8 text-body">
-              I build Python tooling that sorts real vulnerabilities out from
-              the noise, and I like proving it moved something. Every number
-              below has a source.
+              I build the whole system around how a team really works, and I
+              secure it while I build it. Security is the base that lets me ship
+              fast without shipping risk. Every number below has a source.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -79,12 +85,13 @@ export default async function Home() {
 
           <aside id="about" className="glass flex scroll-mt-24 flex-col justify-between gap-8 p-7 sm:p-8">
             <p className="text-[1.05rem] font-medium leading-7 text-body">
-              Computer science graduate. Most of what I know came from pulling
-              something apart to find out why it behaved strangely, and most of
-              what I build came from not wanting to do that by hand the next
-              fifty times. Years of running student organizations taught me the
-              other half: explaining technical risk to people who never asked
-              for it.
+              Computer science graduate from Mumbai. I spent six months on the
+              security team at JioStar, then started building for clients
+              directly: an operations platform for an interior design firm, a
+              restaurant ordering system, a trading system. Running a
+              250-member organisation and a 1,000-a-night college festival
+              taught me the other half: working with people who are not
+              technical and have a deadline.
             </p>
             <div>
               <p className="text-sm font-semibold text-foreground">Ask me about</p>
@@ -119,15 +126,55 @@ export default async function Home() {
 
       <div className="wide-shell">
         <Chapter
-          id="work"
-          title="Problems I solved"
-          intro="Four from JioStar, three you can clone. Every number comes from my resume or a public repo, and employer details stay high level on purpose. Open any row for the story."
+          id="builds"
+          title="What I have built for clients"
+          intro="Three systems since August 2026, each built with the people who use it. The labels say where each one stands. Open a row for what I built, how I secured it and one decision behind it."
         >
-          <CaseStudies studies={CASE_STUDIES} />
-          <p className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-base text-muted">
-            <MoreLink href="/projects">All {projectState.projects.length} public repos</MoreLink>
-            <MoreLink href="/blog">{writeups.length} lab writeups and notes</MoreLink>
-          </p>
+          <ClientBuilds builds={CLIENT_BUILDS} />
+        </Chapter>
+
+        <Chapter
+          id="how"
+          title="How I work"
+          intro="Three house rules I do not break."
+        >
+          <HowIWork rules={HOW_I_WORK} />
+        </Chapter>
+
+        <Chapter
+          id="method"
+          title="How I think it through"
+          intro="Two playbooks: one for a business that hands me a mess, one for a system someone wants broken. Pick a step or an idea."
+        >
+          <PlaybookSwitch fdeSteps={FDE_STEPS} fdeConcepts={FDE_CONCEPTS} methodSteps={METHOD_STEPS} concepts={CONCEPTS} />
+        </Chapter>
+
+        <Chapter
+          id="work"
+          title="The security work behind it"
+          intro="Left: four builds from six months on an enterprise security team, kept high level on purpose. Right: public repos you can clone, run and argue with. Open any row for the story."
+        >
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-10">
+            <div>
+              <h3 className="display-heading text-xl text-foreground">At JioStar</h3>
+              <p className="mt-1 text-sm text-muted">Every number comes from my resume.</p>
+              <div className="mt-5">
+                <CaseStudies compact studies={CASE_STUDIES.filter((s) => s.source === "employer")} />
+              </div>
+            </div>
+
+            <div id="oss" className="scroll-mt-24">
+              <h3 className="display-heading text-xl text-foreground">Open source</h3>
+              <p className="mt-1 text-sm text-muted">Each README says what the tool cannot do.</p>
+              <div className="mt-5">
+                <CaseStudies compact studies={CASE_STUDIES.filter((s) => s.source === "repo")} />
+              </div>
+              <p className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-base text-muted">
+                <MoreLink href="/projects">All {projectState.projects.length} public repos</MoreLink>
+                <MoreLink href="/blog">{writeups.length} lab writeups and notes</MoreLink>
+              </p>
+            </div>
+          </div>
         </Chapter>
 
         <Chapter
@@ -136,14 +183,6 @@ export default async function Home() {
           intro="Newest first. Open a stop to see what I worked on, learned and left behind."
         >
           <JourneyToggles stops={JOURNEY} />
-        </Chapter>
-
-        <Chapter
-          id="method"
-          title="How I think it through"
-          intro="The six steps I run on a problem, and the ideas I lean on at each one. Pick a step or a topic."
-        >
-          <MethodFlow steps={METHOD_STEPS} concepts={CONCEPTS} />
         </Chapter>
 
         <Chapter
@@ -160,7 +199,7 @@ export default async function Home() {
                 <VisitorAudit />
               </Demo>
               <Demo
-                title="An input field, on a security engineer’s site, daring you to inject something."
+                title="An input field, on a security-minded engineer’s site, daring you to inject something."
                 caption="Go on, you were thinking it."
                 divided
               >
@@ -180,13 +219,13 @@ export default async function Home() {
             className="display-heading text-balance text-foreground"
             style={{ fontSize: "clamp(2.3rem, 6vw, 4.6rem)", lineHeight: 1.02, letterSpacing: "-0.03em", wordSpacing: "0.06em" }}
           >
-            Let&rsquo;s break something.
-            <span className="block text-muted">Then fix it.</span>
+            Let&rsquo;s talk about your workflow.
+            <span className="block text-muted">I will build it and secure it.</span>
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-8 text-body">
-            Hiring for security, need a second pair of eyes on a design, or want
-            to argue about whether a CVE is reachable? Email is the fastest way
-            to reach me.
+            Hiring for a forward deployed or security role, or have a business
+            process that needs a system built around it? Email is the fastest
+            way to reach me.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <CopyEmail email={EMAIL} />

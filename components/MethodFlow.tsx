@@ -167,6 +167,8 @@ function ConceptDetail({
         {concept.name}
       </h3>
       <p className="mt-2 text-sm italic leading-6 text-body">“{concept.take}”</p>
+      {concept.usedIn.length > 0 && (
+      <>
       <p className="label-text mt-5 text-xs text-muted">
         Where I used it
       </p>
@@ -187,6 +189,8 @@ function ConceptDetail({
           );
         })}
       </ul>
+      </>
+      )}
       <p className="label-text mt-5 text-xs text-muted">
         Connects to
       </p>

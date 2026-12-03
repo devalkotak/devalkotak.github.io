@@ -11,7 +11,7 @@ import type { CaseStudy } from "@/lib/home-content";
  * The headline number sits on the title row in the signal colour, which is
  * the only place it appears on the page; the opened panel tells the story.
  */
-export default function CaseStudies({ studies }: { studies: CaseStudy[] }) {
+export default function CaseStudies({ studies, compact = false }: { studies: CaseStudy[]; compact?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const slugs = useMemo(() => studies.map((study) => study.slug), [studies]);
   const openOne = useCallback((index: number) => setOpen(index), []);
@@ -56,7 +56,7 @@ export default function CaseStudies({ studies }: { studies: CaseStudy[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="grid gap-x-10 gap-y-6 px-3 pb-8 md:grid-cols-2">
+                <div className={`grid gap-x-10 gap-y-6 px-3 pb-8 ${compact ? "" : "md:grid-cols-2"}`}>
                   <Field label="The problem">{study.problem}</Field>
                   <Field label="The outcome" accent>
                     {study.outcome}
@@ -64,7 +64,7 @@ export default function CaseStudies({ studies }: { studies: CaseStudy[] }) {
                   <Field label="What I did">{study.did}</Field>
                   <Field label="How I approached it">{study.approach}</Field>
 
-                  <div className="flex flex-wrap items-center gap-2 md:col-span-2">
+                  <div className={`flex flex-wrap items-center gap-2 ${compact ? "" : "md:col-span-2"}`}>
                     {study.stack.map((item) => (
                       <span
                         key={item}

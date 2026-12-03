@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { CASE_STUDIES, HOBBIES, JOURNEY } from "@/lib/home-content";
+import { CASE_STUDIES, CLIENT_BUILDS, HOBBIES, JOURNEY } from "@/lib/home-content";
 import { FEATURES } from "@/lib/features";
 import { toggleTheme } from "@/lib/theme";
 
@@ -81,12 +81,23 @@ export default function CommandPalette() {
     return [
       section("top", "Top of the page", "home hero"),
       section("about", "whoami", "about"),
-      section("work", "Problems I solved", "work case studies"),
+      section("builds", "What I have built for clients", "builds clients cabinetos orderme"),
+      section("how", "How I work", "process agents rules"),
+      section("work", "The security work behind it", "security case studies jiostar"),
+      section("oss", "Open-source security tools", "github repos open source"),
       section("journey", "Journey", "experience timeline"),
-      section("method", "How I think it through", "method approach"),
+      section("method", "How I think it through", "method approach playbook customer security"),
       section("proof", "See for yourself", "demo audit xss"),
       section("off-duty", "Off duty", "hobbies music sports"),
       section("contact", "Contact", "email hire"),
+      ...CLIENT_BUILDS.map<Command>((build) => ({
+        id: `build-${build.slug}`,
+        group: "builds",
+        label: build.name,
+        hint: build.status,
+        keywords: build.stack.join(" "),
+        run: () => go(`/#build-${build.slug}`),
+      })),
       ...CASE_STUDIES.map<Command>((study) => ({
         id: `case-${study.slug}`,
         group: "work",

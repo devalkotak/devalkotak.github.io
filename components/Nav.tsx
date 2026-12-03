@@ -10,9 +10,10 @@ import { FEATURES } from "@/lib/features";
 
 // Homepage sections first, then the standalone pages.
 const links = [
-  { href: "/#work", label: "Work" },
+  { href: "/#builds", label: "Builds" },
+  { href: "/#how", label: "How I work" },
+  { href: "/#work", label: "Security work" },
   { href: "/#journey", label: "Journey" },
-  { href: "/#method", label: "Method" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
   { href: "/resume", label: "Resume" },
