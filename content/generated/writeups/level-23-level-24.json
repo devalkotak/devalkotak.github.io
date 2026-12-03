@@ -1,0 +1,273 @@
+{
+  "blocks": [
+    {
+      "id": "04e246c0-af54-428b-b598-469de5f26c05",
+      "isToggleable": false,
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Level Goal"
+        }
+      ],
+      "type": "heading_2"
+    },
+    {
+      "id": "99c87d12-c163-4d3a-ba3c-c01e4ace5e2e",
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "A program is running automatically at regular intervals from cron. We look in "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "/etc/cron.d/"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " for the configuration to see what command is being executed, then find a way to attack it."
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "id": "8f901027-8b1b-491f-958c-609d09273258",
+      "isToggleable": false,
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Solution"
+        }
+      ],
+      "type": "heading_2"
+    },
+    {
+      "id": "fd3b796b-7104-4e0c-967f-12ef1270f9a5",
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Log in using "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "ssh -p 2220 bandit23@bandit.labs.overthewire.org"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " and the password obtained in the last level. "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "cat"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "-ing the cron config and the script it runs shows something different from the last two levels: the script iterates over "
+        },
+        {
+          "bold": true,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "every file"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " in "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "/var/spool/bandit24/foo/"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": ", and for each one owned by the calling user, copies it somewhere temporary and executes it as "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "bandit24"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "  then deletes the copy. That directory is world -writable, so instead of reading a password cron already wrote somewhere, we get cron to write the password for us by dropping our own script into that spool directory. We write a two-line script that "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "cat"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "s "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "/etc/bandit_pass/bandit24"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " into a file under "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "/tmp"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": ", make it executable and world-readable (cron runs it as "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "bandit24"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": ", so our own user won't have execute rights unless we open the permissions up), copy it into the spool directory, and wait for the next cron tick. Once it's run, we read the output file back as ourselves."
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "id": "2848588f-4330-4c82-af62-fc4ff01e39a5",
+      "isToggleable": false,
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Screenshot"
+        }
+      ],
+      "type": "heading_2"
+    },
+    {
+      "id": "404042e6-0b87-80bd-b27d-f92e2bfd7646",
+      "type": "image",
+      "url": "/notion-media/6a5ef0e91d2413d0.png"
+    },
+    {
+      "id": "41e042e6-0b87-804d-be0e-d6aba7976b83",
+      "type": "image",
+      "url": "/notion-media/cfad49e382c9eb89.png"
+    },
+    {
+      "id": "41e042e6-0b87-80be-bd8e-caca04c70428",
+      "type": "image",
+      "url": "/notion-media/2fe8e11a05c4f882.png"
+    },
+    {
+      "id": "41e042e6-0b87-808f-9372-f5c7bf35e96b",
+      "type": "image",
+      "url": "/notion-media/b5376b31e617607e.png"
+    },
+    {
+      "id": "d8989f39-e654-49d2-b34d-6cda86da58fe",
+      "isToggleable": false,
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Flag - "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "hVQMk3lJNsmQ7VF3ubyrNNBom7BOgVXv"
+        }
+      ],
+      "type": "heading_2"
+    }
+  ],
+  "category": "Bandit",
+  "date": "2026-08-11",
+  "id": "3b9042e6-0b87-8159-878c-df4def6ea7b8",
+  "properties": {
+    "Created time": "2026-08-11",
+    "Last edited time": "2026-11-20",
+    "Name": "Level 23 \u2192 Level 24",
+    "Source": "OverTheWire",
+    "Status": true,
+    "Tags": [
+      "Linux"
+    ],
+    "Type": "Bandit",
+    "URL": null
+  },
+  "slug": "level-23-level-24",
+  "tags": [
+    "Linux"
+  ],
+  "title": "Level 23 \u2192 Level 24"
+}

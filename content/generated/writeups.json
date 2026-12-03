@@ -1,12 +1,14 @@
 {
   "error": null,
-  "generatedAt": "2026-11-17T08:51:35Z",
+  "generatedAt": "2026-12-03T11:49:51Z",
   "writeups": [
     {
       "category": "Notes",
       "date": "2026-09-24",
       "id": "3e5042e6-0b87-81ea-a6ae-dd42cc8bd043",
       "properties": {
+        "Created time": "2026-09-24",
+        "Last edited time": "2026-11-17",
         "Name": "XSS Notes",
         "Source": "Portswigger",
         "Status": true,
@@ -29,6 +31,8 @@
       "date": "2026-08-19",
       "id": "3c1042e6-0b87-8195-a8a5-e6e67c819a17",
       "properties": {
+        "Created time": "2026-08-19",
+        "Last edited time": "2026-11-01",
         "Name": "SY701 Notes - 5. Security Program Management & Oversight",
         "Source": "Prof. Messor",
         "Status": true,
@@ -49,6 +53,8 @@
       "date": "2026-08-19",
       "id": "3c1042e6-0b87-81b3-b63d-f31b35a5ca89",
       "properties": {
+        "Created time": "2026-08-19",
+        "Last edited time": "2026-11-01",
         "Name": "SY701 Notes - 4. Security Operations",
         "Source": "Prof. Messor",
         "Status": true,
@@ -69,6 +75,8 @@
       "date": "2026-08-19",
       "id": "3c1042e6-0b87-817d-b371-d654b1b8715c",
       "properties": {
+        "Created time": "2026-08-19",
+        "Last edited time": "2026-11-01",
         "Name": "SY701 Notes - 3. Security Architecture",
         "Source": "Prof. Messor",
         "Status": true,
@@ -89,6 +97,8 @@
       "date": "2026-08-19",
       "id": "3c1042e6-0b87-8159-8af4-da0ebca3052e",
       "properties": {
+        "Created time": "2026-08-19",
+        "Last edited time": "2026-11-01",
         "Name": "SY701 Notes - 2. Threats, Vulnerabilities & Mitigations",
         "Source": "Prof. Messor",
         "Status": true,
@@ -109,6 +119,8 @@
       "date": "2026-08-19",
       "id": "3c1042e6-0b87-81e0-9a89-d2a503dea394",
       "properties": {
+        "Created time": "2026-08-19",
+        "Last edited time": "2026-11-01",
         "Name": "SY701 Notes - 1. General Security Concepts",
         "Source": "Prof. Messor",
         "Status": true,
@@ -129,6 +141,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-8101-8071-c941e2642433",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 21 \u2192 Level 22",
         "Source": "OverTheWire",
         "Status": true,
@@ -149,6 +163,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-810b-b48e-e8f7f827abf7",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 9 \u2192 Level 10",
         "Source": "OverTheWire",
         "Status": true,
@@ -169,6 +185,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-8115-b26f-dd9368966435",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 1 \u2192 Level 2",
         "Source": "OverTheWire",
         "Status": true,
@@ -189,6 +207,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-812d-9cff-d548a050be89",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 8 \u2192 Level 9",
         "Source": "OverTheWire",
         "Status": true,
@@ -209,6 +229,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-812d-ac1c-d440dab74784",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 19 \u2192 Level 20",
         "Source": "OverTheWire",
         "Status": true,
@@ -229,6 +251,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-8134-9668-e5a1e62d764f",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 10 \u2192 Level 11",
         "Source": "OverTheWire",
         "Status": true,
@@ -249,6 +273,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-813a-aea0-f585531d22c2",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 11 \u2192 Level 12",
         "Source": "OverTheWire",
         "Status": true,
@@ -269,6 +295,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-813b-83e5-d09b59230bd2",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 18 \u2192 Level 19",
         "Source": "OverTheWire",
         "Status": true,
@@ -289,6 +317,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-813e-b1a1-f4ba3e43d44e",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 12 \u2192 Level 13",
         "Source": "OverTheWire",
         "Status": true,
@@ -309,6 +339,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-8154-936d-d6cf565ff7b8",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 22 \u2192 Level 23",
         "Source": "OverTheWire",
         "Status": true,
@@ -329,6 +361,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-8156-8a8f-fe176623e81e",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 14 \u2192 Level 15",
         "Source": "OverTheWire",
         "Status": true,
@@ -347,8 +381,32 @@
     {
       "category": "Bandit",
       "date": "2026-08-11",
+      "id": "3b9042e6-0b87-8159-878c-df4def6ea7b8",
+      "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-20",
+        "Name": "Level 23 \u2192 Level 24",
+        "Source": "OverTheWire",
+        "Status": true,
+        "Tags": [
+          "Linux"
+        ],
+        "Type": "Bandit",
+        "URL": null
+      },
+      "slug": "level-23-level-24",
+      "tags": [
+        "Linux"
+      ],
+      "title": "Level 23 \u2192 Level 24"
+    },
+    {
+      "category": "Bandit",
+      "date": "2026-08-11",
       "id": "3b9042e6-0b87-815f-a718-d7ed83f10026",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 7 \u2192 Level 8",
         "Source": "OverTheWire",
         "Status": true,
@@ -369,6 +427,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-8176-9a48-ed6a1a8905fc",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 4 \u2192 Level 5",
         "Source": "OverTheWire",
         "Status": true,
@@ -389,6 +449,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-817e-aa2a-e3860cef2a44",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 13 \u2192 Level 14",
         "Source": "OverTheWire",
         "Status": true,
@@ -409,6 +471,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-818e-a356-db2daf7665a1",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 20 \u2192 Level 21",
         "Source": "OverTheWire",
         "Status": true,
@@ -429,6 +493,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-819c-a08c-fe8c3175c7d3",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 3 \u2192 Level 4",
         "Source": "OverTheWire",
         "Status": true,
@@ -447,8 +513,32 @@
     {
       "category": "Bandit",
       "date": "2026-08-11",
+      "id": "3b9042e6-0b87-81a8-8120-e8737c67e4c6",
+      "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-20",
+        "Name": "Level 24 \u2192 Level 25",
+        "Source": "OverTheWire",
+        "Status": true,
+        "Tags": [
+          "Linux"
+        ],
+        "Type": "Bandit",
+        "URL": null
+      },
+      "slug": "level-24-level-25",
+      "tags": [
+        "Linux"
+      ],
+      "title": "Level 24 \u2192 Level 25"
+    },
+    {
+      "category": "Bandit",
+      "date": "2026-08-11",
       "id": "3b9042e6-0b87-81b4-b80e-fb03655f3eae",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 5 \u2192 Level 6",
         "Source": "OverTheWire",
         "Status": true,
@@ -469,6 +559,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-81c2-b1e8-e7afb7f1c002",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 6 \u2192 Level 7",
         "Source": "OverTheWire",
         "Status": true,
@@ -489,6 +581,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-81e2-a752-e95d71a79621",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 2 \u2192 Level 3",
         "Source": "OverTheWire",
         "Status": true,
@@ -509,6 +603,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-81f0-b2fb-d4907369ead2",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 17 \u2192 Level 18",
         "Source": "OverTheWire",
         "Status": true,
@@ -529,6 +625,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-81fc-9c79-c5961bfb73ec",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 0 \u2192 Level 1",
         "Source": "OverTheWire",
         "Status": true,
@@ -549,6 +647,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-81fd-9487-ea990014012c",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 16 \u2192 Level 17",
         "Source": "OverTheWire",
         "Status": true,
@@ -569,6 +669,8 @@
       "date": "2026-08-11",
       "id": "3b9042e6-0b87-81ff-aa2c-e3c2ac82fb28",
       "properties": {
+        "Created time": "2026-08-11",
+        "Last edited time": "2026-11-02",
         "Name": "Level 15 \u2192 Level 16",
         "Source": "OverTheWire",
         "Status": true,
@@ -589,6 +691,8 @@
       "date": "2026-04-09",
       "id": "33d042e6-0b87-8072-9207-e0ef97209f04",
       "properties": {
+        "Created time": "2026-04-09",
+        "Last edited time": "2026-11-17",
         "Name": "Authentication Vulnerabilties Notes",
         "Source": "WebSec Academy",
         "Status": true,
@@ -611,6 +715,8 @@
       "date": "2026-04-09",
       "id": "33d042e6-0b87-809e-b373-ceabbcb7253f",
       "properties": {
+        "Created time": "2026-04-09",
+        "Last edited time": "2026-11-17",
         "Name": "SQLi Notes",
         "Source": "Portswigger",
         "Status": true,

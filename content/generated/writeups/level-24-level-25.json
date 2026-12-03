@@ -1,0 +1,394 @@
+{
+  "blocks": [
+    {
+      "id": "9ae26c8a-9712-4d43-b43b-bd2fe6932b25",
+      "isToggleable": false,
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Level Goal"
+        }
+      ],
+      "type": "heading_2"
+    },
+    {
+      "id": "be04294f-5ccf-418f-a4e1-8999319424b5",
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "A daemon is listening on port "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "30002"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " and will give us the password for "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "bandit25"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " if given the password for "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "bandit24"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " "
+        },
+        {
+          "bold": true,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "and"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " a secret numeric "
+        },
+        {
+          "bold": true,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "4-digit pincode"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": ". There's no way to retrieve the pincode except by trying all of them \u2014 we don't need to create a new connection each time."
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "id": "4806e01c-5ac2-4ed8-9210-62570ac4bf0d",
+      "isToggleable": false,
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Solution"
+        }
+      ],
+      "type": "heading_2"
+    },
+    {
+      "id": "fda4f57d-b855-4b4c-a198-882ac91008e8",
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Log in using "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "ssh -p 2220 bandit24@bandit.labs.overthewire.org"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " and the password obtained in the last level. 10,000 possible pincodes ("
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "0000"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " through "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "9999"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": ") is too many to try by hand, but the level goal tells us we don't need a fresh connection per guess \u2014 the daemon reads multiple lines over one session. So instead of scripting 10,000 separate "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "nc"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " calls, we generate a single file with all 10,000 "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "<password> <pincode>"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " combinations, one per line, and pipe the whole file into one "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "nc"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " session in a single pass. The daemon works through the lines and, when it hits the one with the correct pincode, responds with the "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "bandit25"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " password buried somewhere in the output \u2014 we grep for it since the rest of the output is 9,999 rejection messages."
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "id": "9d4effe5-766c-4c73-9960-7f44a2891fa6",
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Generating the full guess list in one shot leans on "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "seq"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " rather than a loop with 10,000 separate invocations of anything. "
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": "http://man7.org/",
+          "italic": false,
+          "plainText": "man7.org"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "'s "
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": "https://man7.org/linux/man-pages/man1/seq.1.html",
+          "italic": false,
+          "plainText": "seq"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " page covers the zero-padding ("
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "-w"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": ") used here to keep every pincode four digits wide. The same "
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": "https://manpages.debian.org/bookworm/netcat-openbsd/nc.1.en.html",
+          "italic": false,
+          "plainText": "netcat (nc)"
+        },
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": " reference from the earlier port-scanning levels explains why one persistent connection can carry all 10,000 attempts instead of reconnecting per guess."
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "id": "15d42b70-3f31-4253-b48a-d4ab2b4e3a52",
+      "isToggleable": false,
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Screenshot"
+        }
+      ],
+      "type": "heading_2"
+    },
+    {
+      "id": "41e042e6-0b87-80ca-a177-d967993e3283",
+      "type": "image",
+      "url": "/notion-media/59de52f06325951e.png"
+    },
+    {
+      "id": "41e042e6-0b87-80ea-9be0-ebb740010832",
+      "type": "image",
+      "url": "/notion-media/8320ca8a6e5d6bcf.png"
+    },
+    {
+      "id": "41e042e6-0b87-80d4-a999-c1bb26ed7a2f",
+      "type": "image",
+      "url": "/notion-media/beadac3fe950a69f.png"
+    },
+    {
+      "id": "41e042e6-0b87-80c7-a841-e7156e25a4e7",
+      "type": "image",
+      "url": "/notion-media/19f3fe70de07d8ca.png"
+    },
+    {
+      "id": "41e042e6-0b87-80e1-81c4-c1bfa5cb10fa",
+      "type": "image",
+      "url": "/notion-media/c90be039cbd00291.png"
+    },
+    {
+      "id": "c13badab-2342-4c55-9719-25d4bedccf66",
+      "isToggleable": false,
+      "richText": [
+        {
+          "bold": false,
+          "code": false,
+          "href": null,
+          "italic": false,
+          "plainText": "Flag - "
+        },
+        {
+          "bold": false,
+          "code": true,
+          "href": null,
+          "italic": false,
+          "plainText": "SoHfqMOEqIX2IYKVciZxvgpR9a2Djx4P"
+        }
+      ],
+      "type": "heading_2"
+    },
+    {
+      "id": "41e042e6-0b87-808b-acea-f4b434a47dd4",
+      "richText": [],
+      "type": "paragraph"
+    }
+  ],
+  "category": "Bandit",
+  "date": "2026-08-11",
+  "id": "3b9042e6-0b87-81a8-8120-e8737c67e4c6",
+  "properties": {
+    "Created time": "2026-08-11",
+    "Last edited time": "2026-11-20",
+    "Name": "Level 24 \u2192 Level 25",
+    "Source": "OverTheWire",
+    "Status": true,
+    "Tags": [
+      "Linux"
+    ],
+    "Type": "Bandit",
+    "URL": null
+  },
+  "slug": "level-24-level-25",
+  "tags": [
+    "Linux"
+  ],
+  "title": "Level 24 \u2192 Level 25"
+}

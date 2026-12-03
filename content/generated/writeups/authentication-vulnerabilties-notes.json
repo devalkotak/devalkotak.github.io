@@ -1763,6 +1763,8 @@
   "date": "2026-04-09",
   "id": "33d042e6-0b87-8072-9207-e0ef97209f04",
   "properties": {
+    "Created time": "2026-04-09",
+    "Last edited time": "2026-11-17",
     "Name": "Authentication Vulnerabilties Notes",
     "Source": "WebSec Academy",
     "Status": true,
