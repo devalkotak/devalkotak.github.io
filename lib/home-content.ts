@@ -136,13 +136,13 @@ export const CLIENT_BUILDS: ClientBuild[] = [
       "A modular operations platform for interior design firms, built for enterprise scale.",
     status: "Pre-launch, private repo",
     built:
-      "The core covers sign-in, roles and sessions, organisation data, events and a job queue. A dev console switches 52 modules on or off per customer, so the next firm needs configuration, not a code fork.",
+      "A core for sign-in, roles and sessions, organisation data, events and a job queue, and modules for the whole job on top of it: leads, quotes and client onboarding, design and drawings, site updates and snags, procurement, workshop production and deliveries, attendance and payroll inputs, accounts and billing, handover and after-sales service. A dev console switches each module on or off per customer, so the next firm needs configuration, not a code fork.",
     secured:
       "Tenant isolation uses PostgreSQL row-level security on every table, with a test per table. The app database role has no RLS bypass, and the tenant is set per transaction so pooled connections never leak it. Sign-in is phone plus a 6-digit MPIN on in-house session code, with HKDF per-purpose keys and presigned direct-to-storage uploads.",
     decision:
-      "29 logged architecture decisions were shaped by how site teams work: phones on bad signal, in-app and web push instead of email, revocable private link pages for leads. Each customer gets one install with its own Postgres and bucket. Postgres also runs the queue, search and pub/sub.",
+      "Every architecture decision is logged, and the big ones came from how site teams work: phones on bad signal, in-app and web push instead of email, revocable private link pages for leads. Each customer gets one install with its own Postgres and bucket. Postgres also runs the queue, search and pub/sub.",
     standing:
-      "418 commits in its first 11 days, built with the agent pipeline described under How I work.",
+      "Built AI-native with the agent pipeline described under How I work.",
     stack: ["TypeScript", "React PWA", "Fastify", "PostgreSQL 16", "Drizzle", "pg-boss", "Vitest", "Playwright"],
   },
   {
@@ -153,7 +153,7 @@ export const CLIENT_BUILDS: ClientBuild[] = [
       "A commission-free restaurant ordering platform.",
     status: "Built, paying client",
     built:
-      "Storefront, UPI and Razorpay checkout, kitchen board, rider screen with live tracking, owner admin and reports, WhatsApp alerts, GST invoices, and maps without a paid provider. 168 commits and about 21,000 lines of Python.",
+      "Storefront, UPI and Razorpay checkout, kitchen board, rider screen with live tracking, owner admin and reports, WhatsApp alerts, GST invoices, and maps without a paid provider.",
     secured:
       "RBAC for customers, kitchen, riders and owners. Argon2 logins with lockout, a strict Content Security Policy and validated uploads. A route audit script flags any state-changing route that is missing a role check.",
     decision:
