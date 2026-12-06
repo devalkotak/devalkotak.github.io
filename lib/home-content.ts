@@ -69,7 +69,7 @@ export const JOURNEY: JourneyStop[] = [
     role: "Independent, working directly with each client",
     now: true,
     workedOn:
-      "CabinetOS, OrderMe and AlgoLabs, each built for a client I worked with directly, plus a sales platform for a steel manufacturer, now in discovery. Alongside: open-source security tools, lab writeups, and the HTB CWES and CPTS paths (in progress, not yet certified).",
+      "CabinetOS, OrderMe and AlgoLabs, each built for a client I worked with directly, plus a sales CRM for a steel manufacturer, now being deployed. Alongside: open-source security tools, lab writeups, and the HTB CWES and CPTS paths (in progress, not yet certified).",
     learned:
       "Sitting in the customer’s workflow changes the design. Phones on bad signal and push instead of email came from watching how site teams work, not from a spec.",
     contributed:
@@ -136,7 +136,7 @@ export const CLIENT_BUILDS: ClientBuild[] = [
       "A modular operations platform for interior design firms, built for enterprise scale.",
     status: "Pre-launch, private repo",
     built:
-      "The core covers sign-in, roles and sessions, organisation data, events and a job queue. A dev console switches 52 planned modules on or off per customer, so the next firm needs configuration, not a code fork.",
+      "The core covers sign-in, roles and sessions, organisation data, events and a job queue. A dev console switches 52 modules on or off per customer, so the next firm needs configuration, not a code fork.",
     secured:
       "Tenant isolation uses PostgreSQL row-level security on every table, with a test per table. The app database role has no RLS bypass, and the tenant is set per transaction so pooled connections never leak it. Sign-in is phone plus a 6-digit MPIN on in-house session code, with HKDF per-purpose keys and presigned direct-to-storage uploads.",
     decision:
