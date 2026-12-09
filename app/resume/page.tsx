@@ -15,7 +15,7 @@ export default function ResumePage() {
         crumbs={[{ label: "Resume" }]}
         title="The formal"
         accent="version."
-        intro="Two pages, in the order recruiters expect: every role, client build and open-source project. The homepage tells the stories; this lists everything."
+        intro="One page, in the order recruiters expect: the internship, client builds and open-source projects. The homepage tells the stories; this lists the essentials."
         aside={
           <>
           <a
